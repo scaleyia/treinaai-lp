@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TreinaAI — Seu coach de treino e nutrição com IA, direto no WhatsApp</title>
+<meta name="description" content="Treinos personalizados, análise das suas refeições por foto, receitas com o que tem na geladeira e lembretes diários. Tudo no WhatsApp, sem baixar app. Teste grátis." />
+<meta name="theme-color" content="#F6F3EC" />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="TreinaAI — Seu coach 24/7 no WhatsApp" />
+<meta property="og:description" content="Treino, nutrição por foto e receitas inteligentes direto no WhatsApp. Sem app. Teste grátis." />
+<meta property="og:image" content="/og-image.jpg" />
+<meta property="og:url" content="https://treina-ai.vercel.app" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TreinaAI — Seu coach 24/7 no WhatsApp" />
+<meta name="twitter:description" content="Treino e nutrição com IA no WhatsApp. 15 dias de garantia. Teste grátis." />
+<meta name="twitter:image" content="/og-image.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#F6F3EC;          /* osso / bone */
+    --bg-2:#FFFFFF;        /* branco puro p/ cards */
+    --bg-3:#EFEBE0;        /* seção alternada */
+    --ink:#17160F;         /* preto tinta */
+    --body:#413E37;        /* corpo */
+    --muted:#8B8578;       /* secundário */
+    --line:#E1DBCC;        /* hairline quente */
+    --line-2:#D6CFBD;
+    --accent:#1E7D43;      /* verde acento (fosco/premium) */
+    --accent-d:#155C31;
+    --accent-soft:#E9F1E6;
+    --wa:#1FA855;          /* verde WhatsApp funcional */
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --maxw:1180px;
+    --r:11px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--body);line-height:1.62;font-size:17px;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;width:100%}
+  a,button,summary,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  @media (max-width:940px){ section{padding:clamp(52px,11vw,80px) 0} }
+  h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.02em}
+  h1{font-size:clamp(44px,6.6vw,78px);font-weight:500}
+  h2{font-size:clamp(31px,4.4vw,50px)}
+  h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+  p{margin:0 0 1rem}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  strong,b{font-weight:600;color:var(--ink)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;
+    padding-left:max(26px,env(safe-area-inset-left));padding-right:max(26px,env(safe-area-inset-right))}
+  section{padding:clamp(66px,9vw,120px) 0}
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .lead{font-size:clamp(17px,1.7vw,20px);color:var(--body);line-height:1.6}
+  .serif-i{font-style:italic;font-family:var(--serif)}
+  .accent{color:var(--accent)}
+
+  /* Kicker (substitui a eyebrow-pílula) */
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .kicker::before{content:"";width:26px;height:1.5px;background:var(--accent);display:inline-block}
+  .kicker.c::before{display:none}
+  .sect-head{max-width:680px}
+  .sect-head.center{margin:0 auto;text-align:center}
+  .sect-head p{margin-top:18px;color:var(--muted)}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-weight:600;
+    font-size:16px;padding:15px 26px;border-radius:var(--r);cursor:pointer;border:1.5px solid transparent;min-height:54px;
+    transition:transform .18s ease,background .18s,color .18s,border-color .18s;white-space:nowrap;letter-spacing:-.01em}
+  .btn:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);background:#000}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-outline:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{transform:translateY(-2px);background:#178f47}
+  .btn-lg{font-size:17px;padding:18px 32px;min-height:60px}
+  .btn-block{width:100%}
+  .textlink{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);
+    border-bottom:1.5px solid var(--line-2);padding-bottom:2px;transition:border-color .2s,gap .2s}
+  .textlink:hover{border-color:var(--ink);gap:11px}
+  .textlink svg{width:17px;height:17px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:100;background:rgba(246,243,236,.85);backdrop-filter:saturate(1.2) blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--sans);font-weight:700;font-size:20px;color:var(--ink);letter-spacing:-.03em}
+  .logo .mark{height:36px;width:auto;display:block}
+  .navlinks{display:flex;gap:34px;align-items:center}
+  .navlinks a{font-weight:500;color:var(--body);font-size:15px;transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .nav .btn{font-size:14.5px;padding:10px 18px;min-height:44px}
+  .menu-btn{display:none;background:none;border:none;color:var(--ink);cursor:pointer;padding:6px}
+  .menu-btn svg{width:27px;height:27px}
+  .mobile-menu{display:none;flex-direction:column;padding:8px 26px 26px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .mobile-menu a{padding:15px 4px;font-weight:500;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:18px}
+
+  /* Hero */
+  .hero{padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,96px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{margin-bottom:24px}
+  .hero .lead{max-width:34ch;margin-bottom:34px;color:var(--body)}
+  .hero-cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:36px}
+  .trust-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line)}
+  .stars{color:var(--ink);letter-spacing:2px;font-size:15px}
+  .trust-row b{color:var(--ink)}
+  .trust-row small{color:var(--muted);font-size:13.5px}
+  .trust-sep{width:1px;height:30px;background:var(--line)}
+
+  /* Chat card (flat, sem blob/chips) */
+  .chatwrap{position:relative;display:flex;justify-content:center}
+  .chat{width:100%;max-width:390px;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(23,22,15,.35)}
+  /* Header estilo WhatsApp iOS */
+  .chat-head{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid #E7E4DF;
+    background:#F6F5F2;padding-top:14px}
+  .chat-head .back{width:19px;height:19px;color:#128C7E;flex:none;margin-right:-2px}
+  .chat-head .center{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+  .chat-head .av{width:36px;height:36px;border-radius:50%;background:#FCE9A6;border:1px solid rgba(0,0,0,.06);
+    padding:2px;object-fit:contain;flex:none}
+  .chat-head .nm{min-width:0}
+  .chat-head .nm b{display:block;font-weight:600;font-size:14.5px;color:#111B21;line-height:1.15;letter-spacing:-.01em}
+  .chat-head .nm small{font-size:12px;color:#667781}
+  .chat-head .actions{display:flex;gap:19px;color:#128C7E;flex:none}
+  .chat-head .actions svg{width:19px;height:19px}
+  /* Papel de parede WhatsApp (bege + doodles sutis) */
+  .chat-body{padding:16px 12px;display:flex;flex-direction:column;gap:7px;background-color:#E4DCD3;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%230b141a' stroke-opacity='0.035' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 30c-3-4-10-3-10 2 0 5 10 10 10 10s10-5 10-10c0-5-7-6-10-2z'/%3E%3Ccircle cx='108' cy='34' r='9'/%3E%3Cpath d='M104 36c1 2 7 2 8 0'/%3E%3Crect x='96' y='96' width='22' height='15' rx='3'/%3E%3Ccircle cx='107' cy='104' r='3.5'/%3E%3Cpath d='M34 92v22M34 92l12-3v18'/%3E%3Cpath d='M70 66l5 5 9-11'/%3E%3C/g%3E%3C/svg%3E")}
+  .msg{position:relative;max-width:82%;padding:6px 9px 6px;border-radius:12px;font-size:13.5px;line-height:1.42;
+    color:#111B21;font-family:var(--sans);box-shadow:0 1px .6px rgba(11,20,26,.13)}
+  .msg.in{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+  .msg.out{align-self:flex-end;background:#DCF8C6;border-top-right-radius:3px}
+  .msg .t{display:block;text-align:right;font-size:10px;color:#667781;margin-top:1px}
+  .msg .t .dc{color:#4FC3F7;font-weight:700;margin-left:3px;letter-spacing:-1px}
+  .msg.pic{padding:4px}
+  .msg.pic .ph{display:block;width:100%;height:154px;object-fit:cover;border-radius:9px}
+  .msg .cap{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#667781;padding:6px 4px 2px}
+  .msg .cap svg{width:13px;height:13px}
+  .typing{align-self:flex-start;background:#fff;padding:11px 14px;border-radius:12px;border-top-left-radius:3px;
+    display:inline-flex;gap:4px;box-shadow:0 1px .6px rgba(11,20,26,.13)}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9AA6A0;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  .chat-tag{position:absolute;bottom:-15px;right:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:11px;
+    padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;z-index:2;
+    box-shadow:0 10px 24px -14px rgba(23,22,15,.4)}
+  .chat-tag svg{width:16px;height:16px;color:var(--accent)}
+
+  /* Strip confiança */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+  .strip .wrap{display:flex;gap:16px 44px;flex-wrap:wrap;justify-content:center;align-items:center;padding:26px}
+  .strip span{display:inline-flex;align-items:center;gap:10px;color:var(--body);font-weight:500;font-size:14.5px}
+  .strip svg{width:18px;height:18px;color:var(--accent)}
+
+  /* Features — grade editorial com hairlines, sem sombra/gradiente */
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg-2)}
+  .feat{padding:36px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feat:nth-child(3n){border-right:none}
+  .feat .ico{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent-d);display:grid;place-items:center;margin-bottom:20px}
+  .feat .ico svg{width:23px;height:23px}
+  .feat h3{margin-bottom:9px}
+  .feat p{color:var(--muted);margin:0;font-size:15px}
+  .feat .num{font-family:var(--serif);font-size:14px;color:var(--accent);font-weight:600;display:block;margin-bottom:14px;letter-spacing:.02em}
+
+  /* Band editorial */
+  .band{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .band .checklist{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:0}
+  .band .checklist li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
+  .band .checklist li:last-child{border-bottom:1px solid var(--line)}
+  .band .checklist svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:3px}
+
+  /* Como funciona — numerais serif grandes */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:40px 30px 8px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:none}
+  .step .num{font-family:var(--serif);font-size:56px;font-weight:400;color:var(--ink);line-height:1;display:block;margin-bottom:22px}
+  .step .num span{color:var(--accent)}
+  .step h3{margin-bottom:10px}
+  .step p{color:var(--muted);margin:0;font-size:15px}
+
+  /* Comparação */
+  .compare{max-width:940px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg-2)}
+  .compare table{width:100%;border-collapse:collapse}
+  .compare th,.compare td{padding:17px 16px;text-align:center;border-bottom:1px solid var(--line);font-size:15px}
+  .compare tr:last-child td{border-bottom:none}
+  .compare thead th{font-weight:500;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .compare thead th.us{color:var(--ink);background:var(--accent-soft)}
+  .compare .col-us{background:var(--accent-soft)}
+  .compare tbody td:first-child{text-align:left;font-weight:500;color:var(--ink)}
+  .compare .yes svg{color:var(--accent)} .compare .no svg{color:#B98A80}
+  .compare svg{width:20px;height:20px}
+  .compare .brandcell{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:17px}
+
+  /* Depoimentos — editorial */
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .tcard{padding:38px 30px;border-right:1px solid var(--line)}
+  .tcard:last-child{border-right:none}
+  .tcard .res{font-family:var(--serif);font-size:44px;font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1;margin-bottom:16px}
+  .tcard .res span{color:var(--accent)}
+  .tcard .q{color:var(--body);font-size:16px;margin-bottom:24px;font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.5}
+  .tcard .who{display:flex;align-items:center;gap:12px}
+  .tcard .who .av{width:40px;height:40px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);font-weight:600;font-size:15px}
+  .tcard .who b{font-size:14.5px;color:var(--ink)}.tcard .who small{color:var(--muted);display:block;font-size:12.5px}
+
+  /* Preços */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+  .plan{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:30px 24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .plan:hover{border-color:var(--line-2);transform:translateY(-3px)}
+  .plan.pop{border:1.5px solid var(--ink)}
+  .plan .tag{align-self:flex-start;background:var(--ink);color:#fff;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:7px;margin-bottom:16px}
+  .plan .pname{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--ink)}
+  .plan .price{margin:16px 0 3px;display:flex;align-items:baseline;gap:3px;color:var(--ink)}
+  .plan .price .cur{font-size:19px;font-weight:600;color:var(--muted)}
+  .plan .price .val{font-family:var(--serif);font-weight:500;font-size:46px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .plan .price .per{color:var(--muted);font-size:15px;font-weight:500}
+  .plan .bill{color:var(--muted);font-size:13px;min-height:19px}
+  .plan .save{display:inline-block;margin-top:12px;color:var(--accent-d);font-weight:600;font-size:12.5px;border:1px solid var(--accent);border-radius:999px;padding:3px 11px}
+  .plan ul{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-direction:column;gap:0}
+  .plan li{display:flex;gap:10px;font-size:14px;color:var(--body);padding:10px 0;border-top:1px solid var(--line)}
+  .plan li svg{width:17px;height:17px;color:var(--accent);flex:none;margin-top:3px}
+  .plan .btn{margin-top:auto;width:100%}
+  .guarantee{margin-top:30px;display:flex;gap:18px;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:16px;padding:24px 28px;flex-wrap:wrap;background:var(--bg-2)}
+  .guarantee svg{width:38px;height:38px;color:var(--accent);flex:none}
+  .guarantee b{font-weight:600;font-size:18px;color:var(--ink);display:block;font-family:var(--serif)}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;padding:24px 4px;font-weight:600;font-size:19px;color:var(--ink);list-style:none;font-family:var(--serif);
+    display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{width:22px;height:22px;flex:none;transition:transform .25s;color:var(--muted)}
+  details[open] summary .chev{transform:rotate(45deg);color:var(--accent)}
+  details .body{padding:0 4px 24px;color:var(--muted);max-width:64ch}
+
+  /* CTA final — bloco escuro sólido (contraste premium) */
+  .final{background:var(--ink);color:#D9D6CC}
+  .final .wrap{text-align:center;max-width:760px}
+  .final h2{color:#fff;margin-bottom:20px}
+  .final h2 .serif-i{color:#9BE3B4}
+  .final p{color:rgba(255,255,255,.72);max-width:52ch;margin:0 auto 34px;font-size:18px}
+  .final .mini-trust{margin-top:26px;color:rgba(255,255,255,.66);font-size:14px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+  .final .mini-trust span{display:inline-flex;align-items:center;gap:8px}
+  .final .mini-trust svg{width:16px;height:16px;color:#9BE3B4}
+
+  /* Footer */
+  footer{background:var(--bg);color:var(--muted);padding:64px 0 32px;font-size:14.5px;border-top:1px solid var(--line)}
+  .fgrid-f{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px}
+  footer .logo{color:var(--ink);font-size:19px;margin-bottom:14px}
+  footer p.muted{color:var(--muted);max-width:34ch}
+  .flinks{display:flex;gap:56px;flex-wrap:wrap}
+  .flinks h4{font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600}
+  .flinks a{display:block;color:var(--body);margin-bottom:11px;font-weight:500}
+  .flinks a:hover{color:var(--accent)}
+  .fbottom{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+  .disc{color:var(--muted);font-size:12.5px;line-height:1.65;margin-top:18px;max-width:76ch;opacity:.8}
+
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(246,243,236,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none}
+  .sticky-cta .btn{width:100%}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero .lead{max-width:none}
+    .chatwrap{order:-1}
+    .fgrid,.tgrid{grid-template-columns:1fr 1fr}
+    .feat:nth-child(3n){border-right:1px solid var(--line)}
+    .feat:nth-child(2n){border-right:none}
+    .tcard:nth-child(2n){border-right:none}
+    .band{grid-template-columns:1fr;gap:36px}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--line)}
+    .plans{grid-template-columns:1fr 1fr}
+    .navlinks,.nav>.btn{display:none}
+    .menu-btn{display:block}
+  }
+  @media (max-width:600px){
+    /* Tabela vira cards empilhados — sem scroll horizontal */
+    .compare{border:none;border-radius:0;background:transparent;overflow:visible;max-width:none}
+    .compare table,.compare tbody,.compare tr,.compare td{display:block;width:100%}
+    .compare thead{display:none}
+    .compare tr{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:14px}
+    .compare tr:last-child td{border-bottom:1px solid var(--line)}
+    .compare td{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:right;
+      padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+    .compare td:last-child{border-bottom:none}
+    .compare td::before{content:attr(data-label);font-weight:500;color:var(--muted);text-align:left;font-size:14px}
+    .compare tbody td:first-child{display:block;text-align:left;font-family:var(--serif);font-weight:600;font-size:17px;
+      color:var(--ink);padding:14px 0 12px;border-bottom:1.5px solid var(--line-2)}
+    .compare tbody td:first-child::before{display:none}
+    .compare td.col-us{background:none;margin:0 -18px;padding-left:18px;padding-right:18px}
+    .compare td.col-us::before{color:var(--accent-d);font-weight:600}
+    .compare td svg{width:19px;height:19px}
+    .compare td .yes,.compare td .no{display:inline-flex}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;padding-bottom:80px}
+    .fgrid,.tgrid,.plans{grid-template-columns:1fr}
+    .feat,.tcard{border-right:none!important}
+    .hero-cta .btn{width:100%}
+    .plan.pop{order:-1}
+    .sticky-cta{display:block}
+    .trust-sep{display:none}
+    .chat-tag{right:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="TreinaAI início">
+      <img class="mark" src="logo.png" alt="" aria-hidden="true" />
+      TreinaAI
+    </a>
+    <nav class="navlinks" aria-label="Principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#comparar">Por que TreinaAI</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary" data-cta="header" href="#" aria-label="Testar grátis no WhatsApp">Testar grátis</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#recursos">Recursos</a>
+    <a href="#como">Como funciona</a>
+    <a href="#comparar">Por que TreinaAI</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">Dúvidas</a>
+    <a class="btn btn-primary" data-cta="menu" href="#">Testar grátis no WhatsApp</a>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">Sem baixar app · no seu WhatsApp</span>
+      <h1 class="reveal">Seu coach de treino e nutrição, <span class="serif-i accent">no WhatsApp</span>.</h1>
+      <p class="lead reveal">Treinos que se ajustam à sua evolução, análise das refeições por foto e receitas com o que tem na geladeira. Direto na conversa — sem planilha, sem app.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-primary btn-lg" data-cta="hero" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.95 1.36-.5.05-1.13.24-3.66-.77-3.08-1.21-5.05-4.32-5.2-4.52-.15-.2-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.54c.28-.3.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          Começar grátis
+        </a>
+        <a class="textlink" href="#como">Ver como funciona <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="trust-row reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <div><b>4,9/5</b> <small>· avaliação dos nossos alunos</small></div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <small>Teste grátis, sem cartão</small>
+      </div>
+    </div>
+
+    <div class="chatwrap reveal">
+      <div class="chat" aria-hidden="true">
+        <div class="chat-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Treino de hoje pronto</div>
+        <div class="chat-head">
+          <svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span class="center">
+            <img class="av" src="logo.png" alt="" />
+            <span class="nm"><b>TreinaAI Coach</b><small>online</small></span>
+          </span>
+          <span class="actions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L10 11.5a16 16 0 006 6l1-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg>
+          </span>
+        </div>
+        <div class="chat-body">
+          <div class="msg out">Bom dia! Bora treinar? 🔥<span class="t">07:12<span class="dc">✓✓</span></span></div>
+          <div class="msg in">Bom dia! 💪 Seu treino de costas de hoje já tá pronto. Depois me manda a foto do almoço.<span class="t">07:12</span></div>
+          <div class="msg out pic"><img class="ph" src="meal.jpg" alt="Foto do almoço: frango grelhado com legumes" /><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5L4 19"/></svg>foto do almoço</span></div>
+          <div class="msg in">Boa escolha! 🍗 ~620 kcal · 48g proteína. Tá dentro da meta de hoje. Faltam 2 refeições!<span class="t">13:04</span></div>
+          <div class="msg out">tomei 500ml de água<span class="t">13:05<span class="dc">✓✓</span></span></div>
+          <div class="msg in">Anotado! 💧 1,5L de 2,5L hoje.<span class="t">13:05</span></div>
+          <div class="typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg> 100% no WhatsApp</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Criptografia de ponta a ponta</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> Dados protegidos (LGPD)</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resposta na hora, 24/7</span>
+  </div>
+</div>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="wrap">
+    <div class="sect-head reveal" style="margin-bottom:clamp(40px,5vw,60px)">
+      <div class="kicker">Tudo num lugar só</div>
+      <h2>Um coach, nutri e personal<br>dentro da sua conversa</h2>
+      <p class="lead">Sem baixar nada, sem aprender ferramenta nova. Você conversa — o TreinaAI cuida do resto.</p>
+    </div>
+    <div class="fgrid reveal">
+      <div class="feat"><span class="num">01</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M4 10l-1.5 1.5a2.1 2.1 0 000 3l4 4a2.1 2.1 0 003 0L14 20M20 14l1.5-1.5a2.1 2.1 0 000-3l-4-4a2.1 2.1 0 00-3 0L13 4"/></svg></div><h3>Treino personalizado por IA</h3><p>Um plano que se ajusta sozinho conforme você evolui, seus dias e seu objetivo.</p></div>
+      <div class="feat"><span class="num">02</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5L4 19"/></svg></div><h3>Refeição por foto</h3><p>Manda a foto do prato e recebe calorias e macros na hora. Sem tabelinha, sem app.</p></div>
+      <div class="feat"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Modo Espelho</h3><p>Foto da evolução corporal e uma leitura do progresso: definição, simetria e o que focar.</p></div>
+      <div class="feat"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16l-1 7a7 7 0 01-14 0L4 3z"/><path d="M6 21h12M9 17v4M15 17v4"/></svg></div><h3>Receitas com o que você tem</h3><p>Diz o que tem na geladeira e recebe receitas práticas, com macros, em minutos.</p></div>
+      <div class="feat"><span class="num">05</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></div><h3>Lembretes automáticos</h3><p>Treino, água e suplementação na hora certa. Você só executa — o coach lembra.</p></div>
+      <div class="feat"><span class="num">06</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></div><h3>Aceita PDF de dieta e treino</h3><p>Já tem nutri ou personal? Envia o PDF e o coach organiza, lembra e acompanha tudo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section style="background:var(--bg-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <div class="kicker">Nutrição sem esforço</div>
+        <h2>Tirou a foto,<br>sabe os macros.</h2>
+        <p class="lead" style="margin-top:16px;color:var(--body)">Nada de pesar comida ou procurar em tabela. Fotografou o prato, o TreinaAI estima calorias e macros e te diz se ainda cabe na meta do dia.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Calorias e macros na hora</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Acompanha sua meta diária automaticamente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Relatório semanal em PDF pra ver o progresso</li>
+        </ul>
+      </div>
+      <div class="chatwrap" aria-hidden="true">
+        <div class="chat" style="max-width:360px">
+          <div class="chat-body">
+            <div class="msg out pic" style="max-width:100%"><img class="ph" src="meal.jpg" alt="Foto do prato: frango grelhado com legumes" style="height:180px" loading="lazy" decoding="async" /><span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5L4 19"/></svg>frango + legumes</span></div>
+            <div class="msg in" style="max-width:100%">Prato equilibrado! 🍗<br><b>620 kcal</b> · 48g P · 55g C · 18g G.<br>Você ainda tem 780 kcal pra hoje. 💪<span class="t">agora</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="sect-head reveal" style="margin-bottom:clamp(36px,4vw,52px)">
+      <div class="kicker">Simples assim</div>
+      <h2>Comece em 1 minuto</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><span class="num">0<span>1</span></span><h3>Toque no botão</h3><p>Abre a conversa com o TreinaAI direto no seu WhatsApp. Nada pra instalar.</p></div>
+      <div class="step"><span class="num">0<span>2</span></span><h3>Faça seu test-drive</h3><p>Teste uma funcionalidade grátis na hora: manda uma foto do prato, pede um treino ou uma receita.</p></div>
+      <div class="step"><span class="num">0<span>3</span></span><h3>Tenha seu coach 24/7</h3><p>Gostou? Ative seu plano e destrave tudo: treino, nutrição, lembretes e relatório semanal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section id="comparar" style="background:var(--bg-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sect-head center reveal">
+      <div class="kicker c" style="justify-content:center">Por que TreinaAI</div>
+      <h2>Coach de verdade,<br>no preço de um lanche</h2>
+      <p class="lead">Compare com as alternativas que você já conhece.</p>
+    </div>
+    <div class="compare reveal">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th class="us"><span class="brandcell">TreinaAI</span></th>
+            <th>App de dieta</th>
+            <th>Personal + nutri</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Funciona no WhatsApp (sem app)</td><td class="col-us" data-label="TreinaAI"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></td><td data-label="App de dieta"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td><td data-label="Personal + nutri"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td></tr>
+          <tr><td>Análise de refeição por foto</td><td class="col-us" data-label="TreinaAI"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></td><td data-label="App de dieta">às vezes</td><td data-label="Personal + nutri"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td></tr>
+          <tr><td>Treino que se ajusta sozinho</td><td class="col-us" data-label="TreinaAI"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></td><td data-label="App de dieta"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td><td data-label="Personal + nutri">manual</td></tr>
+          <tr><td>Responde na hora, 24/7</td><td class="col-us" data-label="TreinaAI"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></td><td data-label="App de dieta"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td><td data-label="Personal + nutri">horário marcado</td></tr>
+          <tr><td>Lembretes de água, treino e suplemento</td><td class="col-us" data-label="TreinaAI"><span class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></td><td data-label="App de dieta">parcial</td><td data-label="Personal + nutri"><span class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="center reveal" style="margin-top:34px"><a class="btn btn-primary btn-lg" data-cta="comparar" href="#">Quero meu coach por R$26,90</a></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="sect-head reveal" style="margin-bottom:clamp(36px,4vw,52px)">
+      <div class="kicker">Quem já treina com a gente</div>
+      <h2>Resultado que aparece<br>no espelho</h2>
+    </div>
+    <div class="tgrid reveal">
+      <div class="tcard"><div class="res">−4 <span>kg</span></div><div class="q">"Em 6 semanas, sem passar fome. O lembrete de água e a análise dos pratos mudaram meu dia."</div><div class="who"><span class="av">N</span><div><b>Nicole A.</b><small>Aluna há 3 meses</small></div></div></div>
+      <div class="tcard"><div class="res">+3 <span>kg</span></div><div class="q">"Massa magra ganha! O treino se ajusta sozinho e eu só preciso seguir. Prático demais."</div><div class="who"><span class="av">D</span><div><b>Danielly B.</b><small>Aluna há 4 meses</small></div></div></div>
+      <div class="tcard"><div class="res">90 <span>dias</span></div><div class="q">"Seguidos, sem furar! Ter um coach no WhatsApp que responde na hora fez toda a diferença."</div><div class="who"><span class="av">E</span><div><b>Elen S.</b><small>Aluna há 3 meses</small></div></div></div>
+    </div>
+    <p class="muted reveal" style="font-size:13px;margin-top:26px">*Depoimentos ilustrativos. Resultados individuais variam conforme dedicação, alimentação e histórico de cada pessoa.</p>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="background:var(--bg-3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sect-head center reveal">
+      <div class="kicker c" style="justify-content:center">Planos</div>
+      <h2>Escolha seu ritmo.<br>Cancele quando quiser.</h2>
+      <p class="lead">Todo plano tem <b>15 dias de garantia</b>. Se não curtir, devolvemos 100%.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal"><div class="pname">Mensal</div><div class="price"><span class="cur">R$</span><span class="val">39,90</span><span class="per">/mês</span></div><div class="bill">Cobrança mensal</div>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Todos os recursos liberados</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Treino + nutrição + lembretes</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Relatório semanal em PDF</li></ul>
+        <a class="btn btn-outline" data-cta="plano-mensal" href="#">Assinar mensal</a></div>
+      <div class="plan reveal"><div class="pname">Trimestral</div><div class="price"><span class="cur">R$</span><span class="val">34,90</span><span class="per">/mês</span></div><div class="bill">R$ 104,70 a cada 3 meses</div><span class="save">Economize 12%</span>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Mensal</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Melhor pra criar o hábito</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Preço travado no período</li></ul>
+        <a class="btn btn-outline" data-cta="plano-trimestral" href="#">Assinar trimestral</a></div>
+      <div class="plan reveal"><div class="pname">Semestral</div><div class="price"><span class="cur">R$</span><span class="val">29,90</span><span class="per">/mês</span></div><div class="bill">R$ 179,40 a cada 6 meses</div><span class="save">Economize 25%</span>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Trimestral</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Resultado consistente</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 2 meses mais barato que o mensal</li></ul>
+        <a class="btn btn-outline" data-cta="plano-semestral" href="#">Assinar semestral</a></div>
+      <div class="plan pop reveal"><span class="tag">★ Mais popular</span><div class="pname">Anual</div><div class="price"><span class="cur">R$</span><span class="val">26,90</span><span class="per">/mês</span></div><div class="bill">R$ 322,80/ano · menos de R$1/dia</div><span class="save">Economize 33%</span>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Tudo liberado o ano inteiro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Melhor custo-benefício</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Preço travado por 12 meses</li></ul>
+        <a class="btn btn-primary" data-cta="plano-anual" href="#">Quero o anual</a></div>
+    </div>
+    <div class="guarantee reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>15 dias de garantia incondicional</b><span class="muted" style="font-size:14.5px">Cancele quando quiser no painel. Se não curtir, devolvemos 100% do valor.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sect-head reveal" style="margin-bottom:clamp(30px,3.5vw,44px)">
+      <div class="kicker">Dúvidas</div>
+      <h2>Antes de começar</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Preciso baixar algum aplicativo? <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="body">Não! O TreinaAI funciona 100% dentro do seu WhatsApp. É só conversar como você já faz com qualquer contato.</div></details>
+      <details><summary>Como funciona o teste grátis? <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="body">Você toca no botão, escolhe uma funcionalidade (ex.: análise de um prato por foto ou uma receita) e testa na hora, sem cartão. Gostou? É só ativar um plano pra liberar tudo.</div></details>
+      <details><summary>Serve pra mim se eu já tenho nutricionista ou personal? <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="body">Serve — e potencializa. Envie o PDF ou a foto da sua dieta e do treino: o TreinaAI organiza, lembra dos horários e acompanha sua execução. Ele não substitui o profissional, ele te ajuda a seguir o que já foi prescrito.</div></details>
+      <details><summary>Posso cancelar quando quiser? <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="body">Sim, sem fidelidade. E todo plano tem 15 dias de garantia: se não curtir, devolvemos 100% do valor.</div></details>
+      <details><summary>Meus dados estão seguros? <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="body">Sim. As conversas usam a criptografia de ponta a ponta do WhatsApp e seus dados são tratados conforme a LGPD. Você pode pedir a exclusão dos seus dados a qualquer momento.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Seu coach 24/7 já está <span class="serif-i">te esperando</span></h2>
+    <p class="reveal">Comece grátis agora. Sem app, sem cartão, sem enrolação. O primeiro passo é o mais fácil — é só tocar no botão.</p>
+    <a class="btn btn-wa btn-lg reveal" data-cta="final" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.32-1.95 1.36-.5.05-1.13.24-3.66-.77-3.08-1.21-5.05-4.32-5.2-4.52-.15-.2-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.54c.28-.3.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.06.9 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.35 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.71.81 2 .96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+      Testar grátis no WhatsApp
+    </a>
+    <div class="mini-trust reveal">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Sem cartão</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 15 dias de garantia</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Cancele quando quiser</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid-f">
+      <div>
+        <div class="logo"><img class="mark" src="logo.png" alt="" aria-hidden="true" />TreinaAI</div>
+        <p class="muted">Seu coach de treino e nutrição com IA, direto no WhatsApp. Sem app, sem complicação.</p>
+      </div>
+      <div class="flinks">
+        <div><h4>Produto</h4><a href="#recursos">Recursos</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></div>
+        <div><h4>Legal</h4><a href="/privacidade">Política de Privacidade</a><a href="/termos">Termos de Uso</a><a href="mailto:privacidade@treinaai.com">Encarregado (DPO)</a></div>
+      </div>
+    </div>
+    <div class="fbottom"><span>© 2026 TreinaAI. Todos os direitos reservados.</span><span>Dados protegidos conforme a LGPD.</span></div>
+    <p class="disc">O TreinaAI é uma ferramenta de apoio e não substitui acompanhamento médico, nutricional ou de educador físico. Consulte um profissional de saúde antes de iniciar dietas ou programas de treino. Resultados variam de pessoa para pessoa.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-wa" data-cta="sticky" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+    Testar grátis no WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WHATSAPP = "553374007072";
+  var MSGS = {
+    header:"Oi! Quero testar o TreinaAI grátis 💪",
+    menu:"Oi! Quero testar o TreinaAI grátis 💪",
+    hero:"Oi! Vim do site e quero começar meu test-drive grátis no TreinaAI 💪",
+    comparar:"Oi! Quero meu coach TreinaAI. Vim da comparação no site 💪",
+    sticky:"Oi! Quero testar o TreinaAI grátis 💪",
+    final:"Oi! Bora! Quero começar meu coach TreinaAI agora 🔥",
+    "plano-mensal":"Oi! Quero assinar o plano Mensal (R$39,90/mês) do TreinaAI",
+    "plano-trimestral":"Oi! Quero assinar o plano Trimestral (R$34,90/mês) do TreinaAI",
+    "plano-semestral":"Oi! Quero assinar o plano Semestral (R$29,90/mês) do TreinaAI",
+    "plano-anual":"Oi! Quero assinar o plano Anual (R$26,90/mês) do TreinaAI"
+  };
+  function waLink(k){ return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(MSGS[k]||"Quero testar o TreinaAI"); }
+  document.querySelectorAll("[data-cta]").forEach(function(a){
+    a.setAttribute("href", waLink(a.getAttribute("data-cta"))); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener");
+    a.addEventListener("click", function(){ try{ if(typeof fbq==="function"){fbq("track","Lead",{content_name:a.getAttribute("data-cta")});} if(typeof gtag==="function"){gtag("event","generate_lead",{cta:a.getAttribute("data-cta")});} }catch(e){} });
+  });
+  var hdr=document.getElementById("hdr");
+  var onScroll=function(){ hdr.classList.toggle("scrolled", window.scrollY>8); };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var mb=document.getElementById("menuBtn"), mm=document.getElementById("mobileMenu");
+  mb.addEventListener("click", function(){ var o=mm.style.display==="flex"; mm.style.display=o?"none":"flex"; mb.setAttribute("aria-expanded",String(!o)); });
+  mm.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ mm.style.display="none"; mb.setAttribute("aria-expanded","false"); }); });
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce && "IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }); },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }
+})();
+</script>
+
+<!-- META PIXEL — cole seu ID em SEU_PIXEL_ID e descomente (os botões já disparam "Lead").
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','SEU_PIXEL_ID'); fbq('track','PageView');
+</script>
+-->
+</body>
+</html>
